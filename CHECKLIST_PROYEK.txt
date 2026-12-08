@@ -29,26 +29,26 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 2] AUDIT DATA & EXPLORATORY DATA ANALYSIS (01_eda_dayton_hourly.ipynb)
 --------------------------------------------------------------------------------
-[ ] 2.1  Load `data/raw/DAYTON_hourly.csv` (121.275 baris, 2 kolom:
+[x] 2.1  Load `data/raw/DAYTON_hourly.csv` (121.275 baris, 2 kolom:
          `Datetime`, `DAYTON_MW`).
-[ ] 2.2  Audit integritas waktu:
+[x] 2.2  Audit integritas waktu:
          - Cek urutan kronologis (`is_monotonic_increasing`).
          - Identifikasi 4 timestamp duplikat (efek Daylight Saving Time / DST).
          - Cek missing hours (gap pada rentang 2004-10-01 s.d. 2018-08-03).
          - Cek missing values (`NaN`) dan nilai ekstrem/outlier.
-[ ] 2.3  Analisis statistik deskriptif (`mean`, `std`, `min`, `Q1`, `median`,
+[x] 2.3  Analisis statistik deskriptif (`mean`, `std`, `min`, `Q1`, `median`,
          `Q3`, `max`, skewness, kurtosis).
-[ ] 2.4  Visualisasi deret waktu:
+[x] 2.4  Visualisasi deret waktu:
          - Plot keseluruhan seri (2004-2018) untuk melihat tren jangka panjang.
          - Plot zoom-in pola harian (24 jam), mingguan (168 jam), dan tahunan.
          - Boxplot konsumsi energi per jam (0-23), per hari (Senin-Minggu),
            dan per bulan (Januari-Desember).
          - Heatmap rata-rata konsumsi energi (Jam vs Hari / Bulan vs Tahun).
-[ ] 2.5  Dekomposisi deret waktu (Seasonal-Trend Decomposition / STL) untuk
+[x] 2.5  Dekomposisi deret waktu (Seasonal-Trend Decomposition / STL) untuk
          memisahkan komponen Trend, Seasonal, dan Residual.
-[ ] 2.6  Uji stasioneritas awal: Augmented Dickey-Fuller (ADF) & KPSS test,
+[x] 2.6  Uji stasioneritas awal: Augmented Dickey-Fuller (ADF) & KPSS test,
          serta plot ACF & PACF pada data terurut.
-[ ] 2.7  Simpan seluruh grafik EDA ke `reports/figures/` untuk bahan PPT.
+[x] 2.7  Simpan seluruh grafik EDA ke `reports/figures/` untuk bahan PPT.
 
 [FASE 3] PREPROCESSING & FEATURE ENGINEERING (src/ & 02_preprocessing.ipynb)
 --------------------------------------------------------------------------------

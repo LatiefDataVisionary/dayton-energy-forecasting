@@ -76,18 +76,18 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 4] PEMODELAN BASELINE: SARIMA (03_model_sarima_baseline.ipynb)
 --------------------------------------------------------------------------------
-[ ] 4.1  Tentukan strategi windowing untuk SARIMA agar komputasi efisien namun
+[x] 4.1  Tentukan strategi windowing untuk SARIMA agar komputasi efisien namun
          valid secara statistik (misal: window latih 12-24 bulan terakhir
          sebelum Test Set, dengan periode musiman `s = 24`).
-[ ] 4.2  Lakukan differencing non-musiman (`d`) dan musiman (`D`) serta validasi
+[x] 4.2  Lakukan differencing non-musiman (`d`) dan musiman (`D`) serta validasi
          dengan uji ADF & plot ACF/PACF.
-[ ] 4.3  Cari orde `(p, d, q)(P, D, Q, 24)` terbaik menggunakan AIC/BIC
+[x] 4.3  Cari orde `(p, d, q)(P, D, Q, 24)` terbaik menggunakan AIC/BIC
          (`pmdarima.auto_arima` atau grid search terkontrol).
-[ ] 4.4  Latih model SARIMA (dan opsional SARIMAX dengan Fourier terms untuk
+[x] 4.4  Latih model SARIMA (dan opsional SARIMAX dengan Fourier terms untuk
          musiman mingguan/tahunan sebagai pembanding).
-[ ] 4.5  Lakukan diagnostik residual: plot residual, histogram/QQ-plot, ACF
+[x] 4.5  Lakukan diagnostik residual: plot residual, histogram/QQ-plot, ACF
          residual, dan uji Ljung-Box (pastikan residual mendekati white noise).
-[ ] 4.6  Evaluasi prediksi pada Test Set yang sama (2017-08-03 s.d. 2018-08-03)
+[x] 4.6  Evaluasi prediksi pada Test Set yang sama (2017-08-03 s.d. 2018-08-03)
          dan simpan prediksi + metrik ke `reports/metrics/sarima_results.json`.
 
 [FASE 5] PEMODELAN MACHINE LEARNING: XGBOOST (04_model_xgboost.ipynb)

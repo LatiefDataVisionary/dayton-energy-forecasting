@@ -1,0 +1,11 @@
+{
+  "model": "SARIMA(1, 1, 2)(1, 1, 1, 24)",
+  "MAE": 20.1817,
+  "RMSE": 30.2165,
+  "MAPE_pct": 1.0192,
+  "sMAPE_pct": 1.0194,
+  "R2": 0.993168,
+  "n_samples": 8761,
+  "train_time_sec": 164.605,
+  "infer_time_sec": 79.372
+}

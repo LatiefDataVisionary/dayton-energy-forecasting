@@ -1,0 +1,152 @@
+================================================================================
+CHECKLIST PROYEK ANALISIS PREDIKTIF (TIME SERIES FORECASTING)
+Topik   : Perbandingan Model SARIMA (Baseline), XGBoost, dan LSTM
+          pada Data Konsumsi Energi Listrik Per Jam (PJM - DAYTON_hourly.csv)
+Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
+================================================================================
+
+[FASE 1] INISIASI REPOSITORI & LINGKUNGAN KERJA
+--------------------------------------------------------------------------------
+[x] 1.1  Inisialisasi Git lokal di folder proyek (`git init`) dan konfigurasi
+         `user.name = "Lathif Ramadhan"` & `user.email = "lathiframadhan18@gmail.com"`.
+[x] 1.2  Buat struktur direktori standar Data Science:
+         - `data/raw/` (dataset asli read-only)
+         - `data/processed/` (dataset bersih & terurut)
+         - `notebooks/` (file .ipynb per tahap)
+         - `src/` (modul .py reusable)
+         - `models/` (saved model & scaler)
+         - `reports/figures/` (grafik resolusi tinggi untuk laporan & PPT)
+         - `reports/metrics/` (tabel hasil evaluasi JSON/CSV)
+         - `presentation/` (script `generate_ppt.py` & file `.pptx`)
+[x] 1.3  Buat `.gitignore` (abaikan `__pycache__/`, `.ipynb_checkpoints/`,
+         file model berukuran besar jika perlu, `.env`, dll.).
+[x] 1.4  Buat `requirements.txt` berisi library inti (`pandas`, `numpy`,
+         `matplotlib`, `seaborn`, `statsmodels`, `pmdarima`, `scikit-learn`,
+         `xgboost`, `torch` atau `tensorflow`, `python-pptx`, `jupyter`).
+[x] 1.5  Buat `README.md` awal berisi deskripsi proyek, dataset, arsitektur
+         repositori, dan rencana eksperimen.
+[x] 1.6  Verifikasi environment Python & GPU/CPU tersedia.
+
+[FASE 2] AUDIT DATA & EXPLORATORY DATA ANALYSIS (01_eda_dayton_hourly.ipynb)
+--------------------------------------------------------------------------------
+[ ] 2.1  Load `data/raw/DAYTON_hourly.csv` (121.275 baris, 2 kolom:
+         `Datetime`, `DAYTON_MW`).
+[ ] 2.2  Audit integritas waktu:
+         - Cek urutan kronologis (`is_monotonic_increasing`).
+         - Identifikasi 4 timestamp duplikat (efek Daylight Saving Time / DST).
+         - Cek missing hours (gap pada rentang 2004-10-01 s.d. 2018-08-03).
+         - Cek missing values (`NaN`) dan nilai ekstrem/outlier.
+[ ] 2.3  Analisis statistik deskriptif (`mean`, `std`, `min`, `Q1`, `median`,
+         `Q3`, `max`, skewness, kurtosis).
+[ ] 2.4  Visualisasi deret waktu:
+         - Plot keseluruhan seri (2004-2018) untuk melihat tren jangka panjang.
+         - Plot zoom-in pola harian (24 jam), mingguan (168 jam), dan tahunan.
+         - Boxplot konsumsi energi per jam (0-23), per hari (Senin-Minggu),
+           dan per bulan (Januari-Desember).
+         - Heatmap rata-rata konsumsi energi (Jam vs Hari / Bulan vs Tahun).
+[ ] 2.5  Dekomposisi deret waktu (Seasonal-Trend Decomposition / STL) untuk
+         memisahkan komponen Trend, Seasonal, dan Residual.
+[ ] 2.6  Uji stasioneritas awal: Augmented Dickey-Fuller (ADF) & KPSS test,
+         serta plot ACF & PACF pada data terurut.
+[ ] 2.7  Simpan seluruh grafik EDA ke `reports/figures/` untuk bahan PPT.
+
+[FASE 3] PREPROCESSING & FEATURE ENGINEERING (src/ & 02_preprocessing.ipynb)
+--------------------------------------------------------------------------------
+[ ] 3.1  Buat modul `src/preprocessing.py`:
+         - Konversi `Datetime` ke tipe `datetime64`.
+         - Urutkan data secara kronologis (`sort_values('Datetime')`).
+         - Tangani 4 timestamp duplikat (agregasi rata-rata `mean()`).
+         - Reindex ke frekuensi per jam penuh (`freq='h'`) dan tangani
+           missing hours dengan interpolasi waktu (`interpolate(method='time')`).
+[ ] 3.2  Simpan dataset bersih ke `data/processed/dayton_clean.parquet` / `.csv`.
+[ ] 3.3  Terapkan pemisahan data kronologis (NO random shuffle):
+         - Train Set      : 2004-10-01 s.d. 2016-12-31
+         - Validation Set : 2017-01-01 s.d. 2017-08-02
+         - Test Set       : 2017-08-03 s.d. 2018-08-03 (1 tahun penuh = 8.760 jam)
+[ ] 3.4  Buat modul `src/features.py` untuk XGBoost (anti-data leakage):
+         - Fitur kalender & siklikal (`sin`/`cos` jam, hari, bulan, dayofyear).
+         - Fitur hari libur nasional AS (`holidays` / weekend indicator).
+         - Fitur lag (`lag_1`, `lag_2`, `lag_3`, `lag_24`, `lag_48`, `lag_168`,
+           `lag_336`, `lag_8760`).
+         - Fitur rolling window (`rolling_mean_24`, `rolling_std_24`,
+           `rolling_mean_168`, `rolling_std_168`) dihitung dari nilai lag >= 1.
+[ ] 3.5  Buat modul `src/evaluation.py` berisi fungsi metrik seragam:
+         - MAE, RMSE, MAPE, sMAPE, R2 Score, serta pencatatan waktu training
+           & inferensi.
+
+[FASE 4] PEMODELAN BASELINE: SARIMA (03_model_sarima_baseline.ipynb)
+--------------------------------------------------------------------------------
+[ ] 4.1  Tentukan strategi windowing untuk SARIMA agar komputasi efisien namun
+         valid secara statistik (misal: window latih 12-24 bulan terakhir
+         sebelum Test Set, dengan periode musiman `s = 24`).
+[ ] 4.2  Lakukan differencing non-musiman (`d`) dan musiman (`D`) serta validasi
+         dengan uji ADF & plot ACF/PACF.
+[ ] 4.3  Cari orde `(p, d, q)(P, D, Q, 24)` terbaik menggunakan AIC/BIC
+         (`pmdarima.auto_arima` atau grid search terkontrol).
+[ ] 4.4  Latih model SARIMA (dan opsional SARIMAX dengan Fourier terms untuk
+         musiman mingguan/tahunan sebagai pembanding).
+[ ] 4.5  Lakukan diagnostik residual: plot residual, histogram/QQ-plot, ACF
+         residual, dan uji Ljung-Box (pastikan residual mendekati white noise).
+[ ] 4.6  Evaluasi prediksi pada Test Set yang sama (2017-08-03 s.d. 2018-08-03)
+         dan simpan prediksi + metrik ke `reports/metrics/sarima_results.json`.
+
+[FASE 5] PEMODELAN MACHINE LEARNING: XGBOOST (04_model_xgboost.ipynb)
+--------------------------------------------------------------------------------
+[ ] 5.1  Siapkan dataset fitur tabular dari `src/features.py` untuk Train,
+         Validation, dan Test Set.
+[ ] 5.2  Latih model XGBoost baseline dengan `early_stopping_rounds` pada
+         Validation Set.
+[ ] 5.3  Lakukan hyperparameter tuning (`n_estimators`, `max_depth`,
+         `learning_rate`, `subsample`, `colsample_bytree`, `reg_alpha`,
+         `reg_lambda`) menggunakan TimeSeriesSplit / Validation Set.
+[ ] 5.4  Evaluasi skema prediksi pada Test Set (pastikan tidak ada kebocoran
+         data masa depan) dan simpan metrik ke `reports/metrics/xgboost_results.json`.
+[ ] 5.5  Analisis Feature Importance (Gain/Weight atau SHAP values) untuk
+         interpretasi fitur mana yang paling berpengaruh terhadap beban listrik.
+
+[FASE 6] PEMODELAN DEEP LEARNING: LSTM (05_model_lstm.ipynb)
+--------------------------------------------------------------------------------
+[ ] 6.1  Terapkan `MinMaxScaler` atau `StandardScaler` yang di-fit HANYA pada
+         Train Set, lalu transform Validation dan Test Set.
+[ ] 6.2  Bentuk sliding window sequence (misal `lookback = 168` jam = 1 minggu
+         untuk memprediksi `t+1` atau horizon multi-step).
+[ ] 6.3  Bangun arsitektur LSTM (misal 2-layer LSTM + Dropout + Dense output)
+         dengan optimizer Adam, loss MSE/Huber, `EarlyStopping`, dan
+         `ReduceLROnPlateau`.
+[ ] 6.4  Latih model dan plot learning curve (Train Loss vs Validation Loss)
+         untuk memastikan tidak terjadi overfitting/underfitting.
+[ ] 6.5  Lakukan inverse transform prediksi ke skala MW asli, hitung metrik pada
+         Test Set yang sama, dan simpan ke `reports/metrics/lstm_results.json`.
+
+[FASE 7] KOMPARASI MODEL & ANALISIS MENDALAM (06_model_comparison.ipynb)
+--------------------------------------------------------------------------------
+[ ] 7.1  Gabungkan hasil seluruh model (SARIMA, XGBoost, LSTM) dalam satu tabel
+         perbandingan: MAE, RMSE, MAPE, sMAPE, R2, dan Waktu Komputasi.
+[ ] 7.2  Buat visualisasi perbandingan:
+         - Overlay grafik Aktual vs Prediksi (3 model) pada sampel minggu
+           musim panas (beban puncak) dan minggu musim dingin/transisi.
+         - Bar chart perbandingan metrik error antar model.
+         - Analisis error berdasarkan jam (0-23) dan bulan (1-12) untuk melihat
+           keunggulan/kelemahan masing-masing model.
+[ ] 7.3  Simpan seluruh grafik final ke `reports/figures/` untuk slide PPT.
+
+[FASE 8] PENYUSUNAN NASKAH & GENERASI PPT (presentation/generate_ppt.py)
+--------------------------------------------------------------------------------
+[ ] 8.1  Review dan validasi naskah PPT (10-12 slide) bersama pengguna.
+[ ] 8.2  Revisi naskah sesuai masukan pengguna.
+[ ] 8.3  Tulis script `presentation/generate_ppt.py` menggunakan `python-pptx`
+         yang otomatis menyisipkan tabel hasil, metrik, dan grafik dari
+         `reports/figures/`.
+[ ] 8.4  Jalankan script dan verifikasi visual setiap slide pada file `.pptx`
+         hasil generate.
+
+[FASE 9] FINALISASI DOKUMENTASI & PUSH KE GITHUB
+--------------------------------------------------------------------------------
+[ ] 9.1  Lengkapi `README.md` dengan ringkasan hasil akhir, tabel perbandingan,
+         grafik utama, dan cara menjalankan ulang kode.
+[ ] 9.2  Cek kebersihan kode (`notebooks/` sudah di-run berurutan tanpa error,
+         output rapi, tidak ada path absolut lokal yang hardcoded).
+[ ] 9.3  Commit seluruh perubahan secara bertahap dengan pesan commit yang jelas
+         (`git add`, `git commit`).
+[ ] 9.4  Hubungkan ke remote repository GitHub dan lakukan `git push`.
+================================================================================

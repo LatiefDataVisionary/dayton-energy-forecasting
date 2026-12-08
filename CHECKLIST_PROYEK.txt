@@ -52,25 +52,25 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 3] PREPROCESSING & FEATURE ENGINEERING (src/ & 02_preprocessing.ipynb)
 --------------------------------------------------------------------------------
-[ ] 3.1  Buat modul `src/preprocessing.py`:
+[x] 3.1  Buat modul `src/preprocessing.py`:
          - Konversi `Datetime` ke tipe `datetime64`.
          - Urutkan data secara kronologis (`sort_values('Datetime')`).
          - Tangani 4 timestamp duplikat (agregasi rata-rata `mean()`).
          - Reindex ke frekuensi per jam penuh (`freq='h'`) dan tangani
            missing hours dengan interpolasi waktu (`interpolate(method='time')`).
-[ ] 3.2  Simpan dataset bersih ke `data/processed/dayton_clean.parquet` / `.csv`.
-[ ] 3.3  Terapkan pemisahan data kronologis (NO random shuffle):
+[x] 3.2  Simpan dataset bersih ke `data/processed/dayton_clean.parquet` / `.csv`.
+[x] 3.3  Terapkan pemisahan data kronologis (NO random shuffle):
          - Train Set      : 2004-10-01 s.d. 2016-12-31
          - Validation Set : 2017-01-01 s.d. 2017-08-02
          - Test Set       : 2017-08-03 s.d. 2018-08-03 (1 tahun penuh = 8.760 jam)
-[ ] 3.4  Buat modul `src/features.py` untuk XGBoost (anti-data leakage):
+[x] 3.4  Buat modul `src/features.py` untuk XGBoost (anti-data leakage):
          - Fitur kalender & siklikal (`sin`/`cos` jam, hari, bulan, dayofyear).
          - Fitur hari libur nasional AS (`holidays` / weekend indicator).
          - Fitur lag (`lag_1`, `lag_2`, `lag_3`, `lag_24`, `lag_48`, `lag_168`,
            `lag_336`, `lag_8760`).
          - Fitur rolling window (`rolling_mean_24`, `rolling_std_24`,
            `rolling_mean_168`, `rolling_std_168`) dihitung dari nilai lag >= 1.
-[ ] 3.5  Buat modul `src/evaluation.py` berisi fungsi metrik seragam:
+[x] 3.5  Buat modul `src/evaluation.py` berisi fungsi metrik seragam:
          - MAE, RMSE, MAPE, sMAPE, R2 Score, serta pencatatan waktu training
            & inferensi.
 

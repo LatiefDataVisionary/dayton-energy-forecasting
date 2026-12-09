@@ -106,29 +106,29 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 6] PEMODELAN DEEP LEARNING: LSTM (05_model_lstm.ipynb)
 --------------------------------------------------------------------------------
-[ ] 6.1  Terapkan `MinMaxScaler` atau `StandardScaler` yang di-fit HANYA pada
+[x] 6.1  Terapkan `MinMaxScaler` atau `StandardScaler` yang di-fit HANYA pada
          Train Set, lalu transform Validation dan Test Set.
-[ ] 6.2  Bentuk sliding window sequence (misal `lookback = 168` jam = 1 minggu
+[x] 6.2  Bentuk sliding window sequence (misal `lookback = 168` jam = 1 minggu
          untuk memprediksi `t+1` atau horizon multi-step).
-[ ] 6.3  Bangun arsitektur LSTM (misal 2-layer LSTM + Dropout + Dense output)
+[x] 6.3  Bangun arsitektur LSTM (misal 2-layer LSTM + Dropout + Dense output)
          dengan optimizer Adam, loss MSE/Huber, `EarlyStopping`, dan
          `ReduceLROnPlateau`.
-[ ] 6.4  Latih model dan plot learning curve (Train Loss vs Validation Loss)
+[x] 6.4  Latih model dan plot learning curve (Train Loss vs Validation Loss)
          untuk memastikan tidak terjadi overfitting/underfitting.
-[ ] 6.5  Lakukan inverse transform prediksi ke skala MW asli, hitung metrik pada
+[x] 6.5  Lakukan inverse transform prediksi ke skala MW asli, hitung metrik pada
          Test Set yang sama, dan simpan ke `reports/metrics/lstm_results.json`.
 
 [FASE 7] KOMPARASI MODEL & ANALISIS MENDALAM (06_model_comparison.ipynb)
 --------------------------------------------------------------------------------
-[ ] 7.1  Gabungkan hasil seluruh model (SARIMA, XGBoost, LSTM) dalam satu tabel
+[x] 7.1  Gabungkan hasil seluruh model (SARIMA, XGBoost, LSTM) dalam satu tabel
          perbandingan: MAE, RMSE, MAPE, sMAPE, R2, dan Waktu Komputasi.
-[ ] 7.2  Buat visualisasi perbandingan:
+[x] 7.2  Buat visualisasi perbandingan:
          - Overlay grafik Aktual vs Prediksi (3 model) pada sampel minggu
            musim panas (beban puncak) dan minggu musim dingin/transisi.
          - Bar chart perbandingan metrik error antar model.
          - Analisis error berdasarkan jam (0-23) dan bulan (1-12) untuk melihat
            keunggulan/kelemahan masing-masing model.
-[ ] 7.3  Simpan seluruh grafik final ke `reports/figures/` untuk slide PPT.
+[x] 7.3  Simpan seluruh grafik final ke `reports/figures/` untuk slide PPT.
 
 [FASE 8] PENYUSUNAN NASKAH & GENERASI PPT (presentation/generate_ppt.py)
 --------------------------------------------------------------------------------

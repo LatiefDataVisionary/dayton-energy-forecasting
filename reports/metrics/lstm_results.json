@@ -1,0 +1,11 @@
+{
+  "model": "LSTM (2-Layer, Lookback=48)",
+  "MAE": 22.3741,
+  "RMSE": 31.6754,
+  "MAPE_pct": 1.1062,
+  "sMAPE_pct": 1.1046,
+  "R2": 0.992492,
+  "n_samples": 8761,
+  "train_time_sec": 421.67,
+  "infer_time_sec": 0.753
+}

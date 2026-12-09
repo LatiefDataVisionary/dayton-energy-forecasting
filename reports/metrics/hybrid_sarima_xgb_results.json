@@ -1,0 +1,11 @@
+{
+  "model": "Hybrid (SARIMA + Residu XGBoost)",
+  "MAE": 18.1697,
+  "RMSE": 28.0734,
+  "MAPE_pct": 0.9017,
+  "sMAPE_pct": 0.9018,
+  "R2": 0.994103,
+  "n_samples": 8761,
+  "train_time_sec": 476.848,
+  "infer_time_sec": 0.1
+}

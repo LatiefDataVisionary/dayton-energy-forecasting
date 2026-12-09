@@ -1,0 +1,11 @@
+{
+  "model": "XGBoost Regressor",
+  "MAE": 17.3704,
+  "RMSE": 25.4642,
+  "MAPE_pct": 0.8514,
+  "sMAPE_pct": 0.8508,
+  "R2": 0.995148,
+  "n_samples": 8761,
+  "train_time_sec": 14.307,
+  "infer_time_sec": 0.11
+}

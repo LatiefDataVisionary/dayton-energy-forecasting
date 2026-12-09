@@ -92,16 +92,16 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 5] PEMODELAN MACHINE LEARNING: XGBOOST (04_model_xgboost.ipynb)
 --------------------------------------------------------------------------------
-[ ] 5.1  Siapkan dataset fitur tabular dari `src/features.py` untuk Train,
+[x] 5.1  Siapkan dataset fitur tabular dari `src/features.py` untuk Train,
          Validation, dan Test Set.
-[ ] 5.2  Latih model XGBoost baseline dengan `early_stopping_rounds` pada
+[x] 5.2  Latih model XGBoost baseline dengan `early_stopping_rounds` pada
          Validation Set.
-[ ] 5.3  Lakukan hyperparameter tuning (`n_estimators`, `max_depth`,
+[x] 5.3  Lakukan hyperparameter tuning (`n_estimators`, `max_depth`,
          `learning_rate`, `subsample`, `colsample_bytree`, `reg_alpha`,
          `reg_lambda`) menggunakan TimeSeriesSplit / Validation Set.
-[ ] 5.4  Evaluasi skema prediksi pada Test Set (pastikan tidak ada kebocoran
+[x] 5.4  Evaluasi skema prediksi pada Test Set (pastikan tidak ada kebocoran
          data masa depan) dan simpan metrik ke `reports/metrics/xgboost_results.json`.
-[ ] 5.5  Analisis Feature Importance (Gain/Weight atau SHAP values) untuk
+[x] 5.5  Analisis Feature Importance (Gain/Weight atau SHAP values) untuk
          interpretasi fitur mana yang paling berpengaruh terhadap beban listrik.
 
 [FASE 6] PEMODELAN DEEP LEARNING: LSTM (05_model_lstm.ipynb)

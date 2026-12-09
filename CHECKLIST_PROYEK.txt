@@ -132,19 +132,17 @@ Penulis : Lathif Ramadhan (lathiframadhan18@gmail.com)
 
 [FASE 8] PENYUSUNAN NASKAH & GENERASI PPT (presentation/generate_ppt.py)
 --------------------------------------------------------------------------------
-[ ] 8.1  Review dan validasi naskah PPT (10-12 slide) bersama pengguna.
-[ ] 8.2  Revisi naskah sesuai masukan pengguna.
-[ ] 8.3  Tulis script `presentation/generate_ppt.py` menggunakan `python-pptx`
-         yang otomatis menyisipkan tabel hasil, metrik, dan grafik dari
-         `reports/figures/`.
-[ ] 8.4  Jalankan script dan verifikasi visual setiap slide pada file `.pptx`
-         hasil generate.
+[skipped] 8.1  Review dan validasi naskah PPT (10-12 slide) bersama pengguna.
+[skipped] 8.2  Revisi naskah sesuai masukan pengguna.
+[skipped] 8.3  Tulis script `presentation/generate_ppt.py` menggunakan `python-pptx`
+               (diganti dengan dokumentasi Markdown lengkap di `README.md`).
+[skipped] 8.4  Jalankan script dan verifikasi visual setiap slide pada file `.pptx`.
 
 [FASE 9] FINALISASI DOKUMENTASI & PUSH KE GITHUB
 --------------------------------------------------------------------------------
-[ ] 9.1  Lengkapi `README.md` dengan ringkasan hasil akhir, tabel perbandingan,
-         grafik utama, dan cara menjalankan ulang kode.
-[ ] 9.2  Cek kebersihan kode (`notebooks/` sudah di-run berurutan tanpa error,
+[x] 9.1  Lengkapi `README.md` dengan ringkasan hasil akhir, tabel perbandingan,
+         19 grafik utama, metodologi lengkap, dan cara menjalankan ulang kode.
+[x] 9.2  Cek kebersihan kode (`notebooks/` sudah di-run berurutan tanpa error,
          output rapi, tidak ada path absolut lokal yang hardcoded).
 [ ] 9.3  Commit seluruh perubahan secara bertahap dengan pesan commit yang jelas
          (`git add`, `git commit`).
